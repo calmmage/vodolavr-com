@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowLeft } from 'lucide-react'
 
-export default function SignalCase() {
+export default function TrueSentimentCase() {
   return (
     <div className="min-h-screen">
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
@@ -27,19 +27,19 @@ export default function SignalCase() {
 
           <div className="space-y-8">
             <div>
-              <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-balance">Signal</h1>
-              <p className="text-xl text-muted-foreground mb-6">an intelligent research assistant</p>
+              <h1 className="text-4xl lg:text-5xl font-bold mb-4 text-balance">True Sentiment</h1>
+              <p className="text-xl text-muted-foreground mb-6">Deep-Context Influencer Auditing</p>
               <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary">langchain</Badge>
-                <Badge variant="secondary">ai transformation</Badge>
-                <Badge variant="secondary">data workflow</Badge>
+                <Badge variant="secondary">Sentiment Analysis</Badge>
+                <Badge variant="secondary">LLM</Badge>
+                <Badge variant="secondary">Marketing</Badge>
               </div>
             </div>
 
             <div className="aspect-video w-full overflow-hidden rounded-lg bg-muted">
               <img
-                src="/images/design-mode/telegram-cloud-photo-size-2-5195277267301956973-y.jpg"
-                alt="Signal"
+                src="/sentiment-heatmap-visualization.jpg"
+                alt="True Sentiment"
                 className="w-full h-full object-cover"
               />
             </div>
@@ -47,20 +47,19 @@ export default function SignalCase() {
             <div className="prose prose-invert max-w-none">
               <h2 className="text-2xl font-semibold mb-4">The Challenge</h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                The core task was to synthesize insights from a chaotic mix of sources: fast-moving news feeds, in-depth research reports, and some internal knowledge. Each source has unique characteristics, and a system that treats them all the same is bound to fail.
+                Standard sentiment analysis tools are notoriously bad at context. If a fan comments "I love you!" on a sponsored post, legacy tools count that as a win for the brand. In reality, that affection is directed at the creator, not the product. Our client was drowning in false positives, unable to distinguish between an audience that loved the influencer and an audience that actually wanted to buy the product.
               </p>
 
-              <h2 className="text-2xl font-semibold mb-4">Our Solution</h2>
+              <h2 className="text-2xl font-semibold mb-4">The Solution</h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                We designed a solution based on an enhanced LLM and RAG architecture. We knew from the start that a simple retrieval system would be insufficient. The majority of the engineering effort was therefore focused on developing a series of custom enhancements, with advanced filtering logic and tag-based similarity.
+                We built a Multi-Vector Sentiment Engine. Instead of a binary "Positive/Negative" score, we parsed comments into three distinct streams: Creator Sentiment ("I love this guy"), Product Sentiment ("This drink looks gross"), and Narrative Sentiment ("This ad was actually funny"). This allowed us to mathematically isolate the brand's performance from the influencer's popularity.
               </p>
 
               <h2 className="text-2xl font-semibold mb-4">Results</h2>
               <ul className="list-disc list-inside text-muted-foreground leading-relaxed space-y-2">
-                <li>Intelligent synthesis of insights from diverse information sources</li>
-                <li>Advanced filtering and relevance ranking for accurate results</li>
-                <li>Scalable architecture handling high-volume data streams</li>
-                <li>Significantly reduced research time for analysts</li>
+                <li><strong>Automated the identification of low-effort content</strong> that technically met guidelines but failed to deliver value.</li>
+                <li><strong>Allowed the client to enforce content guidelines intelligently</strong> - offering leeway to high-performing evangelists.</li>
+                <li><strong>Mapped specific product lines to creator niches.</strong></li>
               </ul>
             </div>
           </div>
