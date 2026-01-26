@@ -245,15 +245,15 @@ export default function HomePage() {
               <CardContent className="p-8">
                 <div className="aspect-square bg-muted rounded-lg mb-6 overflow-hidden">
                   <img
-                    src="/images/design-mode/BE7F89FE-C10F-43D8-A3B8-E8D28F8D4650_1_105_c.jpeg"
+                    src="/images/petr_conference_nov_2025.jpg"
                     alt="Petr Lavrov"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 </div>
                 <h3 className="text-2xl font-semibold mb-2">Petr Lavrov</h3>
-                <p className="text-muted-foreground mb-4">Staff LLM Engineer, Ex-Google, Ex-Yandex</p>
+                <p className="text-muted-foreground mb-4">Speaker | Lecturer | AI & Productivity Consultant | Staff Python AI / LLM Engineer</p>
                 <p className="text-sm leading-relaxed mb-4">
-                  Bringing years of experience from leading tech companies to solve complex AI challenges
+                  Ex-Google, Ex-Yandex. AI Instructor at Swiss Cyber Institute. Public Speaker.
                 </p>
                 <a href="https://calendly.com/petr-vodolavr" target="_blank" rel="noopener noreferrer">
                   <Button size="sm" className="w-full gap-2 mt-4">
@@ -461,7 +461,7 @@ export default function HomePage() {
               {/* Title block positioned absolutely to span columns 2-3 */}
               <div className="absolute left-[25%] right-[25%] top-0 z-10 p-8 bg-background/95 backdrop-blur-sm rounded-lg border border-border">
                 <h2 className="text-4xl font-bold mb-6 text-left">Case Studies</h2>
-                
+
                 {/* Filter buttons - inline groups */}
                 <div className="space-y-3">
                   {Object.entries(tagGroups).map(([groupName, tags], index) => (
@@ -512,9 +512,8 @@ export default function HomePage() {
                     return (
                       <Link key={caseStudy.id} href={`/cases/${caseStudy.id}`}>
                         <Card
-                          className={`group bg-card border-border transition-all duration-300 hover:scale-[1.02] ${
-                            isHighlighted ? "opacity-100 shadow-[0_0_20px_rgba(255,255,255,0.3)] border-white/40" : "opacity-30"
-                          }`}
+                          className={`group bg-card border-border transition-all duration-300 hover:scale-[1.02] ${isHighlighted ? "opacity-100 shadow-[0_0_20px_rgba(255,255,255,0.3)] border-white/40" : "opacity-30"
+                            }`}
                         >
                           <CardContent className="p-0">
                             <div className="relative aspect-video overflow-hidden bg-muted">
@@ -555,9 +554,8 @@ export default function HomePage() {
                     return (
                       <Link key={caseStudy.id} href={`/cases/${caseStudy.id}`}>
                         <Card
-                          className={`group bg-card border-border transition-all duration-300 hover:scale-[1.02] ${
-                            isHighlighted ? "opacity-100 shadow-[0_0_20px_rgba(255,255,255,0.3)] border-white/40" : "opacity-30"
-                          }`}
+                          className={`group bg-card border-border transition-all duration-300 hover:scale-[1.02] ${isHighlighted ? "opacity-100 shadow-[0_0_20px_rgba(255,255,255,0.3)] border-white/40" : "opacity-30"
+                            }`}
                         >
                           <CardContent className="p-0">
                             <div className="relative aspect-video overflow-hidden bg-muted">
@@ -598,9 +596,8 @@ export default function HomePage() {
                     return (
                       <Link key={caseStudy.id} href={`/cases/${caseStudy.id}`}>
                         <Card
-                          className={`group bg-card border-border transition-all duration-300 hover:scale-[1.02] ${
-                            isHighlighted ? "opacity-100 shadow-[0_0_20px_rgba(255,255,255,0.3)] border-white/40" : "opacity-30"
-                          }`}
+                          className={`group bg-card border-border transition-all duration-300 hover:scale-[1.02] ${isHighlighted ? "opacity-100 shadow-[0_0_20px_rgba(255,255,255,0.3)] border-white/40" : "opacity-30"
+                            }`}
                         >
                           <CardContent className="p-0">
                             <div className="relative aspect-video overflow-hidden bg-muted">
@@ -641,9 +638,8 @@ export default function HomePage() {
                     return (
                       <Link key={caseStudy.id} href={`/cases/${caseStudy.id}`}>
                         <Card
-                          className={`group bg-card border-border transition-all duration-300 hover:scale-[1.02] ${
-                            isHighlighted ? "opacity-100 shadow-[0_0_20px_rgba(255,255,255,0.3)] border-white/40" : "opacity-30"
-                          }`}
+                          className={`group bg-card border-border transition-all duration-300 hover:scale-[1.02] ${isHighlighted ? "opacity-100 shadow-[0_0_20px_rgba(255,255,255,0.3)] border-white/40" : "opacity-30"
+                            }`}
                         >
                           <CardContent className="p-0">
                             <div className="relative aspect-video overflow-hidden bg-muted">
