@@ -18,8 +18,9 @@ export function Navbar() {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
       <div className="container mx-auto px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <a href="#home" className="text-xl font-semibold tracking-tight">
-            VodoLavr
+          <a href="#home" className="flex items-center gap-2 text-xl font-semibold tracking-tight">
+            <img src="/logo-white.png" alt="VodoLavr Logo" className="h-8 w-8 object-contain" />
+            <span>VodoLavr</span>
           </a>
           {/* </CHANGE> */}
 
