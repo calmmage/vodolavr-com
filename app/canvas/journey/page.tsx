@@ -8,7 +8,7 @@ import { JourneyCanvas } from "@/components/journey/journey-canvas"
 import { JourneyPalette } from "@/components/journey/journey-palette"
 import { JourneyResult, type JourneyResultData } from "@/components/journey/journey-result"
 import { useJourneyDraft } from "@/components/journey/use-journey-draft"
-import { blocks, recommendServices, type BlockId } from "@/lib/journey"
+import { blocks, getNodeLabels, recommendServices, type BlockId } from "@/lib/journey"
 import { servicesLink } from "@/lib/services"
 
 export default function JourneyCanvasPage() {
@@ -19,7 +19,8 @@ export default function JourneyCanvasPage() {
   const runButton = useRef<HTMLButtonElement>(null)
   const triggers = journey.nodes.filter(({ block }) => blocks[block].type === "trigger")
   const selectedTrigger = triggers.find(({ id }) => id === startingAt) ?? triggers[0]
-  const sourceNode = journey.nodes.find(({ id }) => id === connectingFrom)
+  const labels = getNodeLabels(journey.nodes)
+  const sourceLabel = connectingFrom ? labels.get(connectingFrom) : undefined
 
   function addBlock(block: BlockId) {
     const id = crypto.getRandomValues(new Uint32Array(4)).join("-")
@@ -62,7 +63,7 @@ export default function JourneyCanvasPage() {
   function runJourney() {
     if (!selectedTrigger) return
     setResult({
-      label: blocks[selectedTrigger.block].label,
+      label: labels.get(selectedTrigger.id) ?? blocks[selectedTrigger.block].label,
       matches: recommendServices(journey, selectedTrigger.id),
     })
   }
@@ -99,8 +100,8 @@ export default function JourneyCanvasPage() {
         <section className="min-w-0 space-y-3" aria-label="Build your journey">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-muted-foreground" role="status">
-              {sourceNode
-                ? `Choose a destination for ${blocks[sourceNode.block].label}.`
+              {sourceLabel
+                ? `Choose a destination for ${sourceLabel}.`
                 : "Drag blocks to move them. Select two connecting dots to draw an arrow."}
             </p>
             {triggers.length > 1 && (
@@ -114,13 +115,14 @@ export default function JourneyCanvasPage() {
                     setDraft((draft) => ({ ...draft, startingAt }))
                   }}
                 >
-                  {triggers.map(({ id, block }) => <option key={id} value={id}>{blocks[block].label}</option>)}
+                  {triggers.map(({ id }) => <option key={id} value={id}>{labels.get(id)}</option>)}
                 </select>
               </label>
             )}
           </div>
           <JourneyCanvas
             journey={journey}
+            labels={labels}
             positions={positions}
             connectingFrom={connectingFrom}
             addedId={addedId}

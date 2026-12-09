@@ -36,6 +36,7 @@ function edgePath(from: Point, to: Point) {
 
 interface CanvasProps {
   journey: Journey
+  labels: ReadonlyMap<string, string>
   positions: Positions
   connectingFrom: string | null
   addedId: string | null
@@ -44,7 +45,7 @@ interface CanvasProps {
   onRemove: (id: string) => void
 }
 
-export function JourneyCanvas({ journey, positions, connectingFrom, addedId, onConnect, onMove, onRemove }: CanvasProps) {
+export function JourneyCanvas({ journey, labels, positions, connectingFrom, addedId, onConnect, onMove, onRemove }: CanvasProps) {
   const viewport = useRef<HTMLDivElement>(null)
   const surface = useRef<HTMLDivElement>(null)
   const drag = useRef<{ id: string; offset: Point } | null>(null)
@@ -127,7 +128,8 @@ export function JourneyCanvas({ journey, positions, connectingFrom, addedId, onC
           })}
         </svg>
         {journey.nodes.map(({ id, block }) => {
-          const { type, label } = blocks[block]
+          const { type } = blocks[block]
+          const label = labels.get(id) ?? blocks[block].label
           const position = layout.get(id)
           return (
             <div

@@ -57,6 +57,20 @@ export const defaultJourney: Journey = {
   ],
 }
 
+export function getNodeLabels(nodes: readonly JourneyNode[]) {
+  const counts = new Map<BlockId, number>()
+  const seen = new Map<BlockId, number>()
+
+  for (const { block } of nodes) counts.set(block, (counts.get(block) ?? 0) + 1)
+
+  return new Map(nodes.map(({ id, block }) => {
+    const index = (seen.get(block) ?? 0) + 1
+    seen.set(block, index)
+    const { label } = blocks[block]
+    return [id, counts.get(block) === 1 ? label : `${label} (${index})`]
+  }))
+}
+
 export function recommendServices(journey: Journey, triggerId: string) {
   const byId = new Map(journey.nodes.map((node) => [node.id, blocks[node.block]]))
   const visited = new Set<string>()
