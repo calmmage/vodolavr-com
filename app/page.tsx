@@ -6,8 +6,10 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Navbar } from "@/components/navbar"
 import { ParticleBackground } from "@/components/particle-background"
+import { ServiceCards, ServicesCatalog } from "@/components/services-catalog"
+import { journeyPath, servicesSection } from "@/lib/services"
 import { ArrowRight, Calendar } from 'lucide-react'
-import { useState, useEffect, useRef } from "react"
+import { Suspense, useState, useEffect, useRef } from "react"
 
 const heroBadges = [
   { label: "AI", filter: "ai transformation" },
@@ -290,49 +292,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="services" className="py-20 px-6 lg:px-8">
+      <section id={servicesSection} className="scroll-mt-16 py-20 px-6 lg:px-8">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold mb-4">What We Help You With</h2>
             <p className="text-lg text-muted-foreground">Practical AI solutions for real business challenges</p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6 mb-16">
-            {[
-              {
-                title: "AI Strategy Consulting",
-                description: "We work with your team to identify high-impact AI opportunities and create actionable roadmaps.",
-              },
-              {
-                title: "LLM Integration",
-                description: "Deploy large language models tailored to your specific use cases and requirements.",
-              },
-              {
-                title: "Prompt Engineering",
-                description:
-                  "Design effective prompts and workflows to maximize AI system performance and reliability.",
-              },
-              {
-                title: "Infrastructure Setup",
-                description: "Build scalable, secure infrastructure for your AI applications from the ground up.",
-              },
-              {
-                title: "Team Training",
-                description: "Equip your team with the knowledge and skills to work effectively with AI technologies.",
-              },
-              {
-                title: "Continuous Improvement",
-                description: "Monitor, analyze, and optimize your AI systems for peak performance over time.",
-              },
-            ].map((item, i) => (
-              <Card key={i} className="bg-card border-border">
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-semibold mb-3">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.description}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <Suspense fallback={<ServiceCards />}>
+            <ServicesCatalog />
+          </Suspense>
 
           {/* CTA */}
           <div className="bg-accent/30 rounded-lg p-12 text-center">
@@ -759,7 +728,7 @@ export default function HomePage() {
         <div className="container mx-auto max-w-5xl">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-sm text-muted-foreground">© 2025 VodoLavr. All rights reserved.</p>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
               <a href="#home" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 Home
               </a>
@@ -772,7 +741,7 @@ export default function HomePage() {
               <a href="#contact" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 Contact
               </a>
-              <a href="/canvas/journey" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              <a href={journeyPath} className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                 Journey Builder
               </a>
               <a href="/canvas/builder" className="text-sm text-muted-foreground hover:text-foreground transition-colors">

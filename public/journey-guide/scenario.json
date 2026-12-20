@@ -1,0 +1,55 @@
+{
+  "lang": "en",
+  "id": "vodolavr-journey-services",
+  "title": "Find the services that match your journey",
+  "intro": "Start with an example, then add a workshop and see how one connection changes the recommendation.",
+  "outcome": "Your new branch recommends Team Training. Its description opens in the catalog, alongside access to the other five services.",
+  "entry": "start.html",
+  "entry_label": "Try the Journey Builder",
+  "video": "walkthrough.mp4",
+  "article_title": "How I connected the canvas to Our Services",
+  "steps": [
+    {
+      "title": "Run the example",
+      "action": "Open the builder in a new tab and choose Run Workflow. The canvas starts with a connected example.",
+      "expect": "The result lists AI Strategy Consulting, LLM Integration and Prompt Engineering.",
+      "chapter": "Start with an answer you can check",
+      "journey": "I started from the three blocks on the canvas. A useful result had to name specific services from the existing catalog. I ran that example first so I would have a known result to compare with the next route.",
+      "image": "step-1.jpg",
+      "link": "https://github.com/calmmage/vodolavr-com/pull/4",
+      "label": "Review branch and local setup"
+    },
+    {
+      "title": "Find the same services in the catalog",
+      "action": "Choose View highlighted services. Tap AI Strategy Consulting to read its description. Use your browser’s Back action to return to the canvas.",
+      "expect": "Three highlighted cards lead the catalog. Their descriptions open individually. Other services (3) contains the rest.",
+      "chapter": "Follow the result all the way to the catalog",
+      "journey": "A recommendation used to leave the visitor to find the service again. I followed the result into the catalog and checked the names in both places. Keeping descriptions folded lets all three choices fit together on a phone.",
+      "image": "step-2.jpg"
+    },
+    {
+      "title": "Try a starting point with no connections",
+      "action": "On a phone, use Add a block twice. Choose Workshop first, then I have an AI problem that needs solving. On desktop, find them under Actions and Starting points. Confirm the new starting point in Run from, then choose Run Workflow.",
+      "expect": "No services matched yet appears. Choose Edit journey to go back to your two new blocks.",
+      "chapter": "Use a disconnected workshop to check the rule",
+      "journey": "Adding a workshop somewhere on the canvas should not recommend training to every visitor. I selected the new starting point and ran it before drawing the arrow. The empty result confirmed that the starting point matters.",
+      "image": "step-3.jpg"
+    },
+    {
+      "title": "Connect the workshop and run again",
+      "action": "On the canvas, tap the connection dot on the new AI problem starting point, then the one on Workshop. Choose Run Workflow.",
+      "expect": "The result now lists exactly one service, Team Training.",
+      "chapter": "Change one connection",
+      "journey": "I kept both blocks and changed just the arrow. The three recommendations from the original example still belonged to that earlier branch. On the workshop branch, the result narrowed to training.",
+      "image": "step-4.jpg"
+    },
+    {
+      "title": "Inspect the matched service",
+      "action": "Choose Team Training in the result. Tap the service heading to read its description. Open Other services (5), then choose Clear highlights to inspect the whole catalog.",
+      "expect": "Team Training is highlighted first. Opening Other services reveals five more. Clearing the highlights restores all six.",
+      "chapter": "Make the recommendation easy to inspect and undo",
+      "journey": "I followed the Team Training link on a phone. Its compact card exposes the description when I want it. I could also check the other five services, clear the recommendation, and return to the saved canvas. That round trip is the check I use before sharing the link.",
+      "image": "step-5.jpg"
+    }
+  ]
+}
